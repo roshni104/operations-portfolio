@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roshni Rajani — Operations & Leadership Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --border: #2a2a3d;
+    --accent: #e8c547;
+    --accent2: #7c6af7;
+    --text: #f0eff8;
+    --muted: #8887a0;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,106,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-size: 1.15rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.3s;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: #b0afc4;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.5s;
+  }
+
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(232,197,71,0.3);
+  }
+
+  .btn-secondary {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 400;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent2);
+    color: var(--accent2);
+  }
+
+  /* Hero right — stats panel */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 0.6s;
+  }
+
+  .stat-cell {
+    background: var(--card);
+    padding: 2rem 1.5rem;
+    transition: background 0.2s;
+  }
+
+  .stat-cell:hover { background: #1e1e2e; }
+
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid rgba(232,197,71,0.3);
+    padding: 0.3rem 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  /* EXPERIENCE */
+  .experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+  .exp-item:hover { background: var(--card); }
+
+  .exp-meta {
+    padding: 2rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .exp-org {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .exp-content {
+    padding: 2rem;
+  }
+
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.92rem;
+    color: #a8a7c0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.8rem;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .skill-group {
+    background: var(--card);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+
+  .skill-group:hover { background: #1e1e2e; }
+
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    font-size: 0.8rem;
+    color: #b0afc4;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.65rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--accent2);
+    color: var(--accent2);
+  }
+
+  /* CORE COMPETENCIES for ops */
+  .competencies {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+
+  .comp-item {
+    background: var(--card);
+    padding: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    transition: background 0.2s;
+  }
+
+  .comp-item:hover { background: #1e1e2e; }
+
+  .comp-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .comp-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .comp-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ACHIEVEMENTS */
+  .achievements-row {
+    display: flex;
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .ach-item {
+    flex: 1;
+    background: var(--card);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .ach-item:hover { background: #1e1e2e; }
+
+  .ach-badge {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .ach-name {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  .ach-org {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .edu-item {
+    background: var(--card);
+    padding: 2.5rem 2rem;
+    transition: background 0.2s;
+  }
+
+  .edu-item:hover { background: #1e1e2e; }
+
+  .edu-degree {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-school {
+    font-size: 0.92rem;
+    color: #b0afc4;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-meta {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+  }
+
+  .edu-courses {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 6rem 4rem;
+  }
+
+  .contact-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+
+  .contact-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .contact-link:hover { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero::after { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-meta { border-right: none; border-bottom: 1px solid var(--border); padding: 1.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .competencies { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .achievements-row { flex-direction: column; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .contact-section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#operations">Operations</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Operations &amp; Leadership Portfolio</div>
+    <h1 class="hero-name">Roshni<br><em>Rajani</em></h1>
+    <p class="hero-title">Executive Director · CMO · Operations Leader</p>
+    <p class="hero-desc">
+      B.Tech student in AI &amp; Data Science with hands-on leadership across operations, 
+      brand strategy, team management, and community growth. I build systems, lead people, 
+      and deliver measurable results across cross-functional environments.
+    </p>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-cell">
+      <div class="stat-number">3+</div>
+      <div class="stat-label">Leadership Roles Held</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-number">1K+</div>
+      <div class="stat-label">Community Members Managed</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-number">3+</div>
+      <div class="stat-label">Cross-functional Teams Led</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-number">3</div>
+      <div class="stat-label">Prestigious Scholarships</div>
+    </div>
+  </div>
+</div>
+
+<!-- CORE OPERATIONS COMPETENCIES -->
+<section id="operations">
+  <div class="section-header reveal">
+    <span class="section-tag">Core Strengths</span>
+    <h2 class="section-title">Operations Competencies</h2>
+  </div>
+  <div class="competencies reveal">
+    <div class="comp-item">
+      <div class="comp-icon">⚙️</div>
+      <div>
+        <div class="comp-title">Process Management</div>
+        <div class="comp-desc">End-to-end management of marketing and content pipelines, campaign workflows, and operational delivery across multiple concurrent projects.</div>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-icon">👥</div>
+      <div>
+        <div class="comp-title">Team Leadership</div>
+        <div class="comp-desc">Led and coordinated cross-functional teams across design, content, and strategy — driving accountability, collaboration, and consistent output.</div>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-icon">📊</div>
+      <div>
+        <div class="comp-title">Growth & Analytics</div>
+        <div class="comp-desc">Data-informed decision making to drive community growth, audience retention, and digital engagement through structured initiatives.</div>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-icon">🔗</div>
+      <div>
+        <div class="comp-title">Stakeholder Coordination</div>
+        <div class="comp-desc">Managed partnerships, external vendors, and client acquisition pipelines with clear communication and structured follow-through.</div>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-icon">📋</div>
+      <div>
+        <div class="comp-title">Project Execution</div>
+        <div class="comp-desc">Planned and executed events, campaigns, and brand initiatives using tools like ClickUp, Notion, and Slack to keep teams aligned.</div>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-icon">🚀</div>
+      <div>
+        <div class="comp-title">Strategic Planning</div>
+        <div class="comp-desc">Contributed to brand positioning, go-to-market strategy, and growth roadmaps at executive level within early-stage organizations.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="padding-top: 0;">
+  <div class="section-header reveal">
+    <span class="section-tag">Work History</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="experience-list reveal">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">Jan 2026 – Present</span>
+        <div class="exp-org">Reveegaa</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Executive Director &amp; CMO</div>
+        <ul class="exp-bullets">
+          <li>Owned end-to-end brand strategy including digital presence, content pipeline, and growth roadmap.</li>
+          <li>Managed multi-channel marketing operations: campaigns, partnerships, and audience engagement.</li>
+          <li>Drove client acquisition through structured outreach and positioning strategies.</li>
+          <li>Coordinated cross-functional contributors in content, design, and digital growth.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">Sep 2025 – December 2025</span>
+        <div class="exp-org">Milanam</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Content &amp; Graphics Designer</div>
+        <ul class="exp-bullets">
+          <li>Produced social media and web content aligned with brand voice using Canva and Figma.</li>
+          <li>Collaborated across teams to ensure cohesive execution of marketing campaigns.</li>
+          <li>Maintained production timelines and creative consistency across deliverables.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">Feb 2024 – Present</span>
+        <div class="exp-org">CodeSocial · Delhi</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Community Manager — WhatsApp</div>
+        <ul class="exp-bullets">
+          <li>Managed operations of a 1,000+ member tech community, maintaining engagement and retention.</li>
+          <li>Designed and executed event promotions to increase platform visibility and participation.</li>
+          <li>Built community workflows and moderation systems to ensure smooth day-to-day operations.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="padding-top: 0;">
+  <div class="section-header reveal">
+    <span class="section-tag">Toolkit</span>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <div class="skill-group-title">Operations &amp; PM</div>
+      <div class="skill-tags">
+        <span class="skill-tag">ClickUp</span>
+        <span class="skill-tag">Notion</span>
+        <span class="skill-tag">Slack</span>
+        <span class="skill-tag">Archiflow</span>
+        <span class="skill-tag">Buffer</span>
+        <span class="skill-tag">Event Management</span>
+        <span class="skill-tag">Community Ops</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Marketing &amp; Growth</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Content Strategy</span>
+        <span class="skill-tag">Campaign Execution</span>
+        <span class="skill-tag">Copywriting</span>
+        <span class="skill-tag">Social Media</span>
+        <span class="skill-tag">LinkedIn Optimization</span>
+        <span class="skill-tag">Discord Moderation</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Design &amp; Creative</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Adobe XD</span>
+        <span class="skill-tag">Adobe Express</span>
+        <span class="skill-tag">Sketch</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Technical</div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML/CSS</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">React.js</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">C++</span>
+        <span class="skill-tag">Git</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Public Speaking</span>
+        <span class="skill-tag">Team Leadership</span>
+        <span class="skill-tag">Stakeholder Mgmt</span>
+        <span class="skill-tag">Strategic Planning</span>
+        <span class="skill-tag">Anchoring</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Productivity</div>
+      <div class="skill-tags">
+        <span class="skill-tag">MS Office Suite</span>
+        <span class="skill-tag">VN Editor</span>
+        <span class="skill-tag">Replit</span>
+        <span class="skill-tag">VSCode</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section style="padding-top: 0;">
+  <div class="section-header reveal">
+    <span class="section-tag">Recognition</span>
+    <h2 class="section-title">Achievements</h2>
+  </div>
+  <div class="achievements-row reveal">
+    <div class="ach-item">
+      <span class="ach-badge">🏆</span>
+      <div class="ach-name">Cummins Scholar</div>
+      <div class="ach-org">Cummins India</div>
+    </div>
+    <div class="ach-item">
+      <span class="ach-badge">🌐</span>
+      <div class="ach-name">Open Source Connect India</div>
+      <div class="ach-org">Contributor</div>
+    </div>
+    <div class="ach-item">
+      <span class="ach-badge">⛓️</span>
+      <div class="ach-name">SheFi Scholar</div>
+      <div class="ach-org">Web3 Program · New York, U.S.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section style="padding-top: 0;">
+  <div class="section-header reveal">
+    <span class="section-tag">Academic</span>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="edu-grid reveal">
+    <div class="edu-item">
+      <div class="edu-degree">B.Tech — AI &amp; Data Science</div>
+      <div class="edu-school">Samrat Ashok Technological Institute, Vidisha</div>
+      <div class="edu-meta">Aug 2023 – Jun 2027 · GPA: 7.7/10</div>
+      <div class="edu-courses">Computer Architecture · Learning Algorithms · Operating Systems</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-degree">Higher Secondary Education</div>
+      <div class="edu-school">Alpine Public School, Indore</div>
+      <div class="edu-meta">Percentage: 83.4%</div>
+      <div class="edu-courses">Leadership · Management · Speaking Skills</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <h2 class="contact-title reveal">Let's <em style="font-style:italic; color:var(--accent)">Connect</em></h2>
+  <p class="contact-sub reveal">Open to operations management roles, leadership opportunities, and collaborations.</p>
+  <a href="mailto:roshnirajani18@gmail.com" class="btn-primary reveal">roshnirajani18@gmail.com</a>
+  <div class="contact-links reveal">
+    <a href="tel:9826320206" class="contact-link">📞 9826320206</a>
+    <a href="https://www.linkedin.com/in/roshni104" class="contact-link" target="_blank">💼 linkedin.com/in/roshni104</a>
+    <a href="https://github.com/roshni104" class="contact-link" target="_blank">⌨️ github/roshni104</a>
+    <span class="contact-link">📍 Indore, MP</span>
+  </div>
+</div>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
